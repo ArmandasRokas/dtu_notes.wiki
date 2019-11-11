@@ -11,7 +11,7 @@ head->alloc = 0;  // not allocated
 head->ptr = myMemory;  // points to the same memory adress as the memory pool
 ```
 
-2. Now you can begin to implement `mymalloc` function. In order to keep it simple you can just create a new block (a node in double linked list) next to the free block, when `mymalloc` function is called. Then you need to change the size of the current block to be requested size, while the size of the new block should be set to the remaining size.  Next you should set the old current to be allocated (`currBlock->alloc = 1`) . Here's how the double linked list should look initially, after calling `mymalloc(100)` and after `mymalloc(50)`: 
+2. Now you can begin to implement `mymalloc` function. In order to keep it simple you can just create a new block (a node in double linked list) next to the free block,  when `mymalloc` function is called. Next you need to change the size of the current block to be requested size, while the size of the new block should be set to the remaining size.  Lastly you should set the current block to be allocated (`currBlock->alloc = 1`) . Here's how the double linked list should look initially, after calling `mymalloc(100)` and after `mymalloc(50)`: 
 
 ```c
 null <- 500(free) -> null // Initialy there is only one head node (a block) which size is equal to the whole memory pool
